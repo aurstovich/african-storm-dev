@@ -5,7 +5,8 @@
 import { НАСТРОЙКИ } from './config.js';
 import { здания, полевые_тела, построитьДорогиИДекор } from './world.js';
 import { юниты, Отряд } from './units.js';
-import { очки, получитьСложность, установитьСложность } from './economy.js';
+import { очки } from './economy.js';
+import { получитьСложность, установитьСложность } from './ai-profile.js';
 import { потери } from './ui.js';
 import { камера, ограничитьКамеру } from './camera.js';
 import { получитьСеткуТумана, сброситьТуман } from './fog.js';

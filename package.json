@@ -10,7 +10,12 @@
     "build": "vite build",
     "preview": "vite preview --open",
     "build:root": "vite build && node scripts/copy-build.mjs",
+    "test": "node --test tests",
     "ai:sim": "node scripts/ai/simulator.mjs",
+    "ai:four": "node scripts/ai/four-way.mjs",
+    "ai:perf:1a3": "node scripts/ai/performance-1a3.mjs",
+    "ai:perf:1b": "node --expose-gc scripts/ai/performance-1b.mjs",
+    "ai:perf:2a": "node --expose-gc scripts/ai/performance-2a.mjs",
     "ai:eval": "node scripts/ai/evaluate.mjs",
     "ai:train": "node scripts/ai/train.mjs"
   },

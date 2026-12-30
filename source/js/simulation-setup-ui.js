@@ -6,9 +6,9 @@ import {
     загрузитьНастройкиСимуляции,
     нормализоватьНастройкиСимуляции,
     описаниеОграниченияВремени,
-    описаниеСостава
+    описаниеСостава,
+    КОМАНДЫ_СЛОЖНОСТИ
 } from './simulation-settings.js';
-import { подключитьSelectСложностиИИ } from './ai-difficulty.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -22,10 +22,16 @@ export function подключитьМенюСимуляции({ примени�
     let режим4 = false;
 
     function настройкиИзПолей() {
+        const сложность = {};
+        for (const команда of КОМАНДЫ_СЛОЖНОСТИ) {
+            const select = $(`sim-difficulty-${команда}`);
+            if (select) сложность[команда] = select.value;
+        }
         return нормализоватьНастройкиСимуляции({
             время: полеВремени ? полеВремени.value : 'нет',
             отрядов: полеОтрядов ? Number(полеОтрядов.value) : 3,
-            баланс: полеБаланса ? Number(полеБаланса.value) : 20
+            баланс: полеБаланса ? Number(полеБаланса.value) : 20,
+            сложность
         }, режим4);
     }
 
@@ -46,6 +52,10 @@ export function подключитьМенюСимуляции({ примени�
         if (полеВремени) полеВремени.value = н.время;
         if (полеОтрядов) полеОтрядов.value = н.отрядов;
         if (полеБаланса) полеБаланса.value = н.баланс;
+        for (const команда of КОМАНДЫ_СЛОЖНОСТИ) {
+            const select = $(`sim-difficulty-${команда}`);
+            if (select) select.value = н.сложность[команда];
+        }
         обновитьПодсказку();
     }
 
@@ -53,10 +63,6 @@ export function подключитьМенюСимуляции({ примени�
         if (!поле) continue;
         поле.addEventListener('input', обновитьПодсказку);
         поле.addEventListener('change', обновитьПодсказку);
-    }
-
-    for (const команда of ['gurun', 'burun', 'tanzania', 'zambia']) {
-        подключитьSelectСложностиИИ($(`sim-difficulty-${команда}`), команда);
     }
 
     const кнопкаСтарт = $('btn-sim-start');
