@@ -2,8 +2,18 @@
 import { Worker } from 'node:worker_threads';
 import os from 'node:os';
 
+function проверитьКоличествоВоркеров(число) {
+    if (typeof число !== 'number' || !Number.isFinite(число) ||
+        !Number.isInteger(число) || число < 1) {
+        throw new RangeError(
+            'Количество воркеров должно быть конечным положительным целым числом'
+        );
+    }
+}
+
 export class ПулВоркеров {
     constructor(число = Math.max(1, Math.min(10, os.cpus().length - 2))) {
+        проверитьКоличествоВоркеров(число);
         this.число = число;
         this.воркеры = [];
         this.свободные = [];
@@ -57,6 +67,10 @@ export class ПулВоркеров {
     // Выполнить список задач: [{ id, параметры }], вернуть массив результатов в исходном порядке
     выполнить(задачи) {
         if (this.закрыт) return Promise.reject(new Error('Пул закрыт'));
+        if (this.воркеры.length === 0 ||
+            (this.свободные.length === 0 && this.занятые.size === 0)) {
+            return Promise.reject(new Error('В пуле нет воркеров'));
+        }
         return new Promise((resolve, reject) => {
             const результаты = new Array(задачи.length);
             let осталось = задачи.length;

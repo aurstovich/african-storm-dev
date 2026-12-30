@@ -26,7 +26,14 @@ const файлПараметров = аргумент('params', null);
 const подробно = !!аргумент('detail', false);
 const шагКадров = Number(аргумент('step', 3)) || 3;
 const максСекунд = Number(аргумент('max', 600)) || 600;
-const числоВоркеров = Number(аргумент('workers', 10)) || 10;
+const сырыеВоркеры = аргумент('workers', null);
+const числоВоркеров = сырыеВоркеры === null ? 10 : Number(сырыеВоркеры);
+if (сырыеВоркеры !== null &&
+    (typeof сырыеВоркеры !== 'string' || !Number.isInteger(числоВоркеров) || числоВоркеров < 1)) {
+    const значение = typeof сырыеВоркеры === 'string' ? `=${сырыеВоркеры}` : '';
+    console.error(`Некорректное значение --workers${значение}: нужно целое число >= 1.`);
+    process.exit(1);
+}
 const повторов = Number(аргумент('repeats', 1)) || 1;
 const именаБенчмарков = String(аргумент('benchmarks', БЕНЧМАРКИ.map(б => б.имя).join(',')))
     .split(',').map(s => s.trim()).filter(Boolean);

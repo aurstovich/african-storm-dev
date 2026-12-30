@@ -92,11 +92,12 @@
 
 ## Тесты
 
-`npm test` (`node --test tests`, 108 тестов): тесты 1A1 + 1A2 + 1A3 + 1B +
-2A-A/B (`ai-economy-fairness`, `ai-difficulty-1a2`, `ai-config-etalon`,
+`npm test` (`node --test tests`, 136 тестов): тесты 1A1 + 1A2 + 1A3 + 1B +
+1B.1 + 2A-A/B, 2A-B.1 и 2A-B.2, а также жизненный цикл маркера разведчика
+(`ai-economy-fairness`, `ai-difficulty-1a2`, `ai-config-etalon`,
 `ai-match-config`, `ai-4teams-independence`, `ai-4teams-simulator`,
-`ai-4teams-benchmarks`, `ai-enemy-model*`, `ai-opponent-tactics`,
-`ai-experiment-2a`); проверяются фактические доход, содержание,
+`ai-4teams-benchmarks`, `ai-enemy-model*`, `ai-observed-losses`,
+`ai-scout-lifecycle`, `ai-opponent-tactics`, `ai-experiment-2a`); проверяются фактические доход, содержание,
 стоимость/время/отмена спавна, скрытые и видимые здания, профили, cadence,
 раздельные localStorage-ключи и миграция, полнота эталона 61, независимость
 четырёх сторон, завершения матчей, четырёхсторонние сценарии, модель

@@ -50,7 +50,7 @@ export const КОМАНДЫ_СИМУЛЯЦИИ_2 = ['gurun', 'burun'];
 export const КОМАНДЫ_СИМУЛЯЦИИ_4 = ['gurun', 'burun', 'tanzania', 'zambia'];
 
 export function этоКоманда(команда) {
-    return Object.prototype.hasOwnProperty.call(ФРАКЦИИ, команда);
+    return typeof команда === 'string' && ВСЕ_КОМАНДЫ.includes(команда);
 }
 
 export function фракция(команда) {

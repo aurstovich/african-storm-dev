@@ -47,9 +47,11 @@ if (шаг !== null && (!Number.isInteger(шаг) || шаг < 1)) {
     process.exit(1);
 }
 const воркеровСырой = аргумент('workers', '4');
+const воркеровБезЗначения = process.argv.includes('--workers');
 const воркеров = Number(воркеровСырой);
-if (!Number.isInteger(воркеров) || воркеров < 1) {
-    console.error(`Некорректное значение --workers=${воркеровСырой}: нужно целое число >= 1.`);
+if (воркеровБезЗначения || !Number.isInteger(воркеров) || воркеров < 1) {
+    const значение = воркеровБезЗначения ? '' : `=${воркеровСырой}`;
+    console.error(`Некорректное значение --workers${значение}: нужно целое число >= 1.`);
     process.exit(1);
 }
 const выход = аргумент('out', null);

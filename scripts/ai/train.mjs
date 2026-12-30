@@ -28,7 +28,15 @@ function аргумент(имя, по_умолчанию = null) {
 
 const поколений = Number(аргумент('gens', 10)) || 10;
 const размерПопуляции = Math.max(4, Number(аргумент('pop', 12)) || 12);
-const числоВоркеров = Number(аргумент('workers', 10)) || 10;
+const сырыеВоркеры = аргумент('workers', null);
+const флагВоркеровБезЗначения = сырыеВоркеры === null && process.argv.includes('--workers');
+const числоВоркеров = сырыеВоркеры === null ? 10 : Number(сырыеВоркеры);
+if (флагВоркеровБезЗначения ||
+    (сырыеВоркеры !== null && (!Number.isInteger(числоВоркеров) || числоВоркеров < 1))) {
+    const значение = typeof сырыеВоркеры === 'string' ? `=${сырыеВоркеры}` : '';
+    console.error(`Некорректное значение --workers${значение}: нужно целое число >= 1.`);
+    process.exit(1);
+}
 const максСекунд = Number(аргумент('max', 600)) || 600;
 const шагКадров = Number(аргумент('step', 3)) || 3;
 const повторов = Math.max(1, Number(аргумент('repeats', 1)) || 1);
